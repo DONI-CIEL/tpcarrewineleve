@@ -34,7 +34,11 @@ namespace tpcarrewineleve {
 			pcarre1->SetColor(Color::Red);
 			
 			
-			// A COMPLETER /////////////////////////////////////////////////////////////////////////////////
+			pcarre2 = gcnew CCarre();
+			pcarre2->SetColor(Color::Blue);
+			pcarre2->Setsx(60); 
+			pcarre2->Setsy(60); 
+			pcarre2->SetCote(30); 
 
 
 
@@ -67,6 +71,7 @@ namespace tpcarrewineleve {
 		/// <summary>
 		/// Largeur de la fenêtre
 		/// </summary>
+		CCarre ^pcarre2;
 		int largeur;
 		/// <summary>
 		/// Hauteur de la fenêtre
@@ -107,8 +112,8 @@ namespace tpcarrewineleve {
 		/// Appelé périodiquement pour redessiner les carrés dans la fenetre
 		/// </summary>
 	private: System::Void timer1_Tick(System::Object^  sender, System::EventArgs^  e) {
-				// A COMPLETER ////////////////////////////////////////////////////////////////////////
 				pcarre1->Dessiner(this);
+				pcarre2->Dessiner(this);
 				//		 pcarre1->Effacer(this);
 				 
 			 
