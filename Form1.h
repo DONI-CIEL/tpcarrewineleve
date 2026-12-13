@@ -40,6 +40,8 @@ namespace tpcarrewineleve {
 			pcarre2->Setsy(60); 
 			pcarre2->SetCote(30); 
 
+			dx1 = 5;
+			dx2 = 5;
 
 
 			this->timer1->Enabled = true;
@@ -72,6 +74,8 @@ namespace tpcarrewineleve {
 		/// Largeur de la fenêtre
 		/// </summary>
 		CCarre ^pcarre2;
+		int dx1;
+		int dx2;
 		int largeur;
 		/// <summary>
 		/// Hauteur de la fenêtre
@@ -113,11 +117,19 @@ namespace tpcarrewineleve {
 		/// </summary>
 	private: System::Void timer1_Tick(System::Object^  sender, System::EventArgs^  e) {
 		pcarre1->Effacer(this);
-		pcarre1->Deplacer(5, 0);
+		if (pcarre1->Getsx() + pcarre1->GetCote() >= largeur || pcarre1->Getsx() <= 0)
+		{
+			dx1 = -dx1;
+		}
+		pcarre1->Deplacer(dx1, 0);
 		pcarre1->Dessiner(this);
 
 		pcarre2->Effacer(this);
-		pcarre2->Deplacer(0, 5); 
+		if (pcarre2->Getsy() + pcarre2->GetCote() >= hauteur || pcarre2->Getsy() <= 0)
+		{
+			dx2 = -dx2;
+		}
+		pcarre2->Deplacer(0, dx2);
 		pcarre2->Dessiner(this);
 				 
 			 
