@@ -42,7 +42,8 @@ namespace tpcarrewineleve {
 
 			dx1 = 5;
 			dx2 = 5;
-
+			dy1 = 5;
+			dy2 = 5;
 
 			this->timer1->Enabled = true;
 			largeur = this->ClientRectangle.Width;
@@ -76,6 +77,8 @@ namespace tpcarrewineleve {
 		CCarre ^pcarre2;
 		int dx1;
 		int dx2;
+		int dy1;
+		int dy2;
 		int largeur;
 		/// <summary>
 		/// Hauteur de la fenêtre
@@ -121,15 +124,23 @@ namespace tpcarrewineleve {
 		{
 			dx1 = -dx1;
 		}
-		pcarre1->Deplacer(dx1, 0);
+		if (pcarre1->Getsy() + pcarre1->GetCote() >= hauteur || pcarre1->Getsy() <= 0)
+		{
+			dy1 = -dy1;
+		}
+		pcarre1->Deplacer(dx1, dy1);
 		pcarre1->Dessiner(this);
 
 		pcarre2->Effacer(this);
-		if (pcarre2->Getsy() + pcarre2->GetCote() >= hauteur || pcarre2->Getsy() <= 0)
+		if (pcarre2->Getsx() + pcarre2->GetCote() >= hauteur || pcarre2->Getsx() <= 0)
 		{
 			dx2 = -dx2;
 		}
-		pcarre2->Deplacer(0, dx2);
+		if (pcarre2->Getsy() + pcarre2->GetCote() >= largeur || pcarre2->Getsy() <= 0)
+		{
+			dy2 = -dy2;
+		}
+		pcarre2->Deplacer(dx2, dy2);
 		pcarre2->Dessiner(this);
 				 
 			 
